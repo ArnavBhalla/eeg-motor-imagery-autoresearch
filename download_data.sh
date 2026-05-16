@@ -19,9 +19,7 @@ for n in $(seq 1 9); do
 done
 
 printf '\n== Downloading PhysioNet EEG Motor Movement/Imagery Database ==\n'
-printf 'This is large. Using wget mirror mode with resume support.\n'
-wget -c -r -np -nH --cut-dirs=3 -R "index.html*" \
-  -P "$PHY_DIR" \
-  https://physionet.org/files/eegmmidb/1.0.0/
+printf 'This is large. Using PhysioNet rsync endpoint with resume/partial support.\n'
+rsync -av --partial --append-verify physionet.org::eegmmidb/1.0.0/ "$PHY_DIR/"
 
 printf '\nDownloads complete.\n'
