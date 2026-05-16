@@ -8,7 +8,8 @@ mkdir -p "$BCI_DIR" "$PHY_DIR"
 
 printf '\n== Downloading BCI Competition IV Dataset 2a / BNCI 001-2014 MAT files ==\n'
 BASE="http://bnci-horizon-2020.eu/database/data-sets/001-2014"
-for s in $(seq -w 1 9); do
+for n in $(seq 1 9); do
+  s=$(printf "%02d" "$n")
   for split in T E; do
     file="A${s}${split}.mat"
     url="$BASE/$file"
