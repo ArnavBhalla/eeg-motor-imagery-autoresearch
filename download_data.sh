@@ -13,13 +13,17 @@ for n in $(seq 1 9); do
   for split in T E; do
     file="A${s}${split}.mat"
     url="$BASE/$file"
+    if [ -s "$BCI_DIR/$file" ]; then
+      echo "Already present: $file"
+      continue
+    fi
     echo "Fetching $file"
     curl -L --fail --continue-at - --retry 5 --retry-delay 2 -o "$BCI_DIR/$file" "$url"
   done
 done
 
 printf '\n== Downloading PhysioNet EEG Motor Movement/Imagery Database ==\n'
-printf 'This is large. Using PhysioNet rsync endpoint with resume/partial support.\n'
-rsync -av --partial physionet.org::eegmmidb/1.0.0/ "$PHY_DIR/"
+printf 'This is large. Delegating to the RECORDS-based parallel downloader.\n'
+"$ROOT/download_physionet_records.sh"
 
 printf '\nDownloads complete.\n'
