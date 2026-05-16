@@ -1,0 +1,20 @@
+[project]
+name = "eeg-motor-imagery-autoresearch"
+version = "0.1.0"
+description = "Karpathy-style AutoResearch scaffold for EEG motor imagery classification"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "pandas>=2.0",
+  "mne>=1.6",
+  "torch>=2.2",
+  "braindecode>=0.8",
+  "moabb>=1.0",
+  "pyriemann>=0.6",
+  "tqdm>=4.66",
+]
+
+[tool.uv]
+package = false

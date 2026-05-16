@@ -1,0 +1,19 @@
+# Raw data and generated artifacts
+data/raw/
+data/processed/
+artifacts/*
+!artifacts/README.md
+reports/*
+!reports/README.md
+*.log
+run.log
+results.tsv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
