@@ -20,6 +20,6 @@ done
 
 printf '\n== Downloading PhysioNet EEG Motor Movement/Imagery Database ==\n'
 printf 'This is large. Using PhysioNet rsync endpoint with resume/partial support.\n'
-rsync -av --partial --append-verify physionet.org::eegmmidb/1.0.0/ "$PHY_DIR/"
+rsync -av --partial physionet.org::eegmmidb/1.0.0/ "$PHY_DIR/"
 
 printf '\nDownloads complete.\n'
