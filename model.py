@@ -70,7 +70,7 @@ def build_model(n_channels: int, n_classes: int, sfreq: float, input_samples: in
 def make_training_config() -> dict:
     return {
         "epochs": 80,
-        "batch_size": 32,
+        "batch_size": 16,
         "lr": 1e-3,
         "weight_decay": 1e-3,
         "patience": 15,
