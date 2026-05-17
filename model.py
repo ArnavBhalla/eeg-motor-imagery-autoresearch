@@ -90,6 +90,10 @@ def _bandpass_epochs(x: np.ndarray, sfreq: float, low: float = 8.0, high: float 
     return sosfiltfilt(sos, x, axis=-1).astype("float32")
 
 
+def _common_average_reference(x: np.ndarray) -> np.ndarray:
+    return (x - x.mean(axis=1, keepdims=True)).astype("float32")
+
+
 def preprocess_epochs(X_train, y_train, X_val, y_val, X_test, y_test, sfreq):
     """Preprocess arrays without leakage.
 
@@ -100,5 +104,8 @@ def preprocess_epochs(X_train, y_train, X_val, y_val, X_test, y_test, sfreq):
     X_train = _bandpass_epochs(X_train, sfreq)
     X_val = _bandpass_epochs(X_val, sfreq)
     X_test = _bandpass_epochs(X_test, sfreq)
+    X_train = _common_average_reference(X_train)
+    X_val = _common_average_reference(X_val)
+    X_test = _common_average_reference(X_test)
     X_train, X_val, X_test = _standardize(X_train, X_val, X_test)
     return X_train, y_train, X_val, y_val, X_test, y_test
