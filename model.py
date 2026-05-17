@@ -17,6 +17,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 from torch import nn
+from scipy.signal import butter, sosfiltfilt
 
 
 class EEGNetTiny(nn.Module):
@@ -84,6 +85,11 @@ def _standardize(train: np.ndarray, *others: np.ndarray) -> tuple[np.ndarray, ..
     return tuple(((x - mean) / std).astype("float32") for x in (train, *others))
 
 
+def _bandpass_epochs(x: np.ndarray, sfreq: float, low: float = 4.0, high: float = 40.0) -> np.ndarray:
+    sos = butter(4, [low, high], btype="bandpass", fs=sfreq, output="sos")
+    return sosfiltfilt(sos, x, axis=-1).astype("float32")
+
+
 def preprocess_epochs(X_train, y_train, X_val, y_val, X_test, y_test, sfreq):
     """Preprocess arrays without leakage.
 
@@ -91,5 +97,8 @@ def preprocess_epochs(X_train, y_train, X_val, y_val, X_test, y_test, sfreq):
     add filtering/augmentation here if it uses training data only and preserves
     labels/splits.
     """
+    X_train = _bandpass_epochs(X_train, sfreq)
+    X_val = _bandpass_epochs(X_val, sfreq)
+    X_test = _bandpass_epochs(X_test, sfreq)
     X_train, X_val, X_test = _standardize(X_train, X_val, X_test)
     return X_train, y_train, X_val, y_val, X_test, y_test
