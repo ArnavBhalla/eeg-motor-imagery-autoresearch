@@ -1,6 +1,7 @@
 """Immutable evaluation utilities for EEG motor imagery AutoResearch.
 
-The autonomous agent must not edit this file.
+After the benchmark harness is accepted, this file is frozen: AutoResearch
+agents may edit only ``model.py``.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import torch
+from torch.utils.data import DataLoader, TensorDataset
 from sklearn.metrics import accuracy_score, cohen_kappa_score
 
 
@@ -28,9 +30,30 @@ def classification_metrics(y_true: np.ndarray, y_pred: np.ndarray, latency_ms: f
     )
 
 
+# ---------------------------------------------------------------------------
+# IMMUTABLE EVALUATOR CODE: prediction, metric, and latency measurement.
+# Do not change this section during AutoResearch.
+# ---------------------------------------------------------------------------
+
+
+def predict_classes(model: torch.nn.Module, X: np.ndarray, batch_size: int = 128) -> np.ndarray:
+    model.eval()
+    device = next(model.parameters()).device
+    dataset = TensorDataset(torch.from_numpy(X.astype("float32", copy=False)))
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+    preds: list[np.ndarray] = []
+    with torch.no_grad():
+        for (batch,) in loader:
+            logits = model(batch.to(device))
+            preds.append(logits.argmax(dim=1).cpu().numpy())
+    return np.concatenate(preds).astype(np.int64, copy=False)
+
+
 def measure_latency_ms(model: torch.nn.Module, sample: torch.Tensor, repeats: int = 100) -> float:
     model.eval()
+    device = next(model.parameters()).device
     sample = sample[:1]
+    sample = sample.to(device)
     with torch.no_grad():
         for _ in range(10):
             _ = model(sample)
