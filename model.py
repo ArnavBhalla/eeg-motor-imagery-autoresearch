@@ -85,7 +85,7 @@ def _standardize(train: np.ndarray, *others: np.ndarray) -> tuple[np.ndarray, ..
     return tuple(((x - mean) / std).astype("float32") for x in (train, *others))
 
 
-def _bandpass_epochs(x: np.ndarray, sfreq: float, low: float = 4.0, high: float = 40.0) -> np.ndarray:
+def _bandpass_epochs(x: np.ndarray, sfreq: float, low: float = 8.0, high: float = 30.0) -> np.ndarray:
     sos = butter(4, [low, high], btype="bandpass", fs=sfreq, output="sos")
     return sosfiltfilt(sos, x, axis=-1).astype("float32")
 
